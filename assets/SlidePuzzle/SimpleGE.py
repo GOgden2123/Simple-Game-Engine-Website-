@@ -7,9 +7,11 @@ import pygame as pg
 RENDERMODE_NATIVE = 0
 RENDERMODE_STRETCH = 1
 RENDERMODE_CENTER = 2
+RENDERMODE_CUSTOM = 3
 
 COLLIDEMODE_RECT = 0
 COLLIDEMODE_RADIUS = 1
+COLLIDEMODE_CUSTOM = 2
 
 COLOR_DEFAULT = (0,0,0)
 COLOR_TRANSPARENT = (255,0,255)
@@ -36,17 +38,17 @@ class Entity:
     def __init__(self, x, y, w, h, img):
         #Size and Position
         
-        self.x = x
-        self.y = y
-        self.w = w
-        self.h = h
+        self.x = float(x)
+        self.y = float(y)
+        self.w = float(w)
+        self.h = float(h)
 
         #Movement
         
-        self.dx = 0
-        self.dy = 0
-        self.ddx = 0
-        self.ddy = 0
+        self.dx = 0.0
+        self.dy = 0.0
+        self.ddx = 0.0
+        self.ddy = 0.0
         
         #Image data
         
@@ -88,6 +90,7 @@ class Entity:
         self.getsCollision = True
         self.debug = False
         self.lastTick = 0
+        self.tickDt = 0
         
         #Callback Functions
 
@@ -113,12 +116,13 @@ class Entity:
         return
     #end __init__
 
-    def tick(self, dt):
+    def tick(self):
         if self.getsTick == True:
-            self.lastTick += dt
+            self.tickDt = pg.time.get_ticks() - self.lastTick
+            self.lastTick += self.tickDt
 
             if self.onTick != None:
-                self.onTick(self, dt)
+                self.onTick(self)
             #end if
         #end if
 
@@ -194,8 +198,8 @@ class Entity:
             self.y += self.dy
 
             self.hitRect.topleft = (
-                self.x + self.hitOffsX
-                ,self.y + self.hitOffsY
+                int(self.x + self.hitOffsX)
+                ,int(self.y + self.hitOffsY)
             )
             
             if self.onUpdate != None:
@@ -214,16 +218,24 @@ class Entity:
                     ,(int(self.x), int(self.y))
                     ,self.clipRect
                 )
+                
+                if self.onRender != None:
+                    self.onRender(self, renderTarget)
+                #end if
             elif self.renderMode == RENDERMODE_STRETCH:
                 pg.transform.scale(
                     self.img
                     ,renderTarget.get_size()
                     ,renderTarget
                 )
-            #end if
                 
-            if self.onRender != None:
-                self.onRender(self, renderTarget)
+                if self.onRender != None:
+                    self.onRender(self, renderTarget)
+                #end if
+            elif self.renderMode == RENDERMODE_CUSTOM:
+                if self.onRender != None:
+                    self.onRender(self, renderTarget)
+                #end if
             #end if
         #end if
                 
@@ -246,7 +258,7 @@ class Entity:
             if self.collideMode == COLLIDEMODE_RECT:
                 if self.hitRect.colliderect(other.hitRect) == True:
                     if self.onCollide != None:
-                        self.onCollide(self, other)
+                        return self.onCollide(self, other)
                     #end if
                     
                     return True
@@ -294,12 +306,12 @@ class State(Entity):
         return
     #end __init__
 
-    def tick(self, dt):
+    def tick(self):
         for entity in self.entities:
-            entity.tick(dt)
+            entity.tick()
         #end for
 
-        super().tick(dt)
+        super().tick()
 
         return
     #end tick
@@ -421,7 +433,7 @@ class Game(Entity):
         return
     #end __init__
 
-    def tick(self, dt):
+    def tick(self):
         self.frameDt = pg.time.get_ticks() - self.lastTick
         
         while self.frameDt < self.frameTimer:
@@ -429,10 +441,10 @@ class Game(Entity):
         #end while
             
         for state in self.states:
-            state.tick(self.frameDt)
+            state.tick()
         #end for
             
-        super().tick(self.frameDt)
+        super().tick()
 
         return
     #end tick
@@ -502,7 +514,7 @@ class Game(Entity):
         #end if
 
         while self.running == True:
-            self.tick(0)
+            self.tick()
             self.handleInput(None)
             self.update()
             self.render(DISPLAY)
@@ -599,3 +611,4 @@ def main():
 if __name__ == '__main__':
     main()
 #end if
+
