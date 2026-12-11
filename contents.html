@@ -12,38 +12,243 @@
      <div class="sidenav">
         <nav>
             <div class="link-div"><a href="index.html">Introduction</a></div>
-            <a href="">Table of Contents</a>
-            <div class="link-div"><a href="#">Making a Simple Game</a></div>
-            <a href="#">Lesson 2</a>
+            <a href="contents.html">Table of Contents</a>
+            <div class="link-div"><a href="lesson1.html">Lesson 1</a></div>
+            <a href="lesson2.html">Lesson 2</a>
             <div class="link-div"><a href="#">Lesson 3</a></div>
         </nav>
      </div>
      <div class="content-block">
         <h2 class="content-header">Table of Contents:</h2>
+
+        <h2 class ="content-header">Global Constants:</h2>
+        <p class="content-description">COLLIDEMODE_RECT: Indicates that collisions between Entities will be calculated from the Entities' "collideRec"t variable.</p>
+        <p class="content-description">COLLIDEMODE_RADIUS: Indicates that collisions between Entities will be calculated from the Entities' "collideRadius" variable.</p>
+        <p class="content-description">RENDERMODE_NATIVE: Assigned to Entities' "renderMode" variable; 
+            Indicates that Entities will be drawn onto a render target at the size and position denoted by their "rect" variable.</p>    
+        <p class="content-description">RENDERMODE_STRETCH: Assigned to Entities' "renderMode" variable; 
+			Indicates that Entities will be drawn onto a render target and scaled to fill the entire render target.</p>
+        <p class="content-description">RENDERMODE_CENTER: Assigned to Entities' "renderMode" variable; 
+			Indicates that Entities will be drawn onto the center of a render target and retain the width and height of the Entities' "rect" variable.</p>
+        <p class="content-description">COLOR_DEFAULT: Global configurable setting that determines the
+			color that will fill the display when clearing the screen
+			before each Game and State render. It is usually set to
+			(0,0,0)</p>
+        <p class="content-description">COLOR_TRANSPARENT: Gloabl configurable setting that determines which color will be fully transparent by default when loading images. It is usually set to (255,0,255)</p>
+        <p class="content-description">DISP_W: Gloabl configurable setting that determines the width of the display window (or display Surface if you use full screen mode). It is set to 800 by default, but will get updated to whichever value is passed to the initSimpleGE function.</p>
+        <p class="content-description"> DISP_H: Gloabl configurable setting that determines the height of the display window (or display Surface if you use full screen mode). It is set to 600 by default, but will get updated to whichever value is passed to the initSimpleGE function.</p>
+        <p class="content-description">DISP_FLAGS: Gloabl configurable setting that determines the flags the display window (or display Surface if you use full screen mode). It is set to 0 by default, but will get updated to whichever value is passed to the initSimpleGE function.</p>
+        <p class="content-description">DISPLAY Global setting that should only be set once by the initSimpleGE function. Set to None by default and initialized to a Pygame Display with the DISP_W, DISP_H, and DISP_FLAGS values passed to initSimpleGE.</p>
+        <p class="content-description">KEYSDOWN: Global setting that represents a list of the state of every keyboard key (False means not held down and True means held down).
+			This variable is refreshed every frame by the Game object after polling and handling every Event in the event queue.</p>
+        <p class="content-description">MOUSEDOWN: Global setting that represents a list of the state of every mouse button (False means not held down and True means held down).
+			This variable is refreshed every frame by the Game object after polling and handling every Event in the event queue.</p>
         
-        <h2 class="content-header">Entity (x, y, w, h)</h2>
+        <h2 class="content-header">Global Functions:</h2>
+        <p class="content-description">initSimpleGE(dispW, dispH, dispFlags, title) -> None : This global function initializes all Pygame systems and sets up the DISPLAY,
+			DISP_W, DISP_H, DISP_FLAGS, KEYSDOWN, MOUSEDOWN, and JOYDOWN variables.</p>
+        <p class="content-description">!NOTE! This function must be called before any SimpleGE objects are created. This ensures that all img data uses the same format and that Pygame is initialized.</p>
+        <p class="content-description">- "dispW" : Integer argument that determines the width of the display.</p>
+        <p class="content-description">- "dispH" : Integer argument that determines the height of the display.</p>
+        <p class="content-description">- "dispFlags" : Integer argument that holds the Pygame Display Flags for the display. Common flags would be FULLSCREEN and RESIZEABLE</p>
+        <p class="content-description">- "title" : String argument that sets the caption on the display window.</p>
+        <p class="content-description">getInputStates() -> None : This function populates the KEYDOWN, MOUSEDOWN,and JOYDOWN variables with the current values of their respective inputs. This gets called once per frame by a Game object.</p>
+
+        <h2 class="content-header">Entity (x, y, w, h, img)</h2>
+        <p class="content-description">Description: This is the base class for all other classes within SGE. It contains member variables to hold size, position, image data, and event handling functions.</p>
         <p class="content-description">Methods include:</p>
         <ul class="table-info">
-            <li>__init__(self, x, y, w, h)</li>
-            <li> collide(self, other)</li>
-            <li>debugRect(self, renderTarget)</li>
-            <li>handleEvent(self, event)</li>
-            <li>render(self, renderTarget)</li>
-            <li>update(self)</li>
+            <li>__init__(self, x, y, w, h) Constructor method; Creates a new 
+			Entity Object and sets all the initial data values.</li>
+            <li> collide(self, other) This method returns a boolean value that 
+    		denotes if this Entity is colliding with an other Entity according 
+    		to the collide mode denoted in the "collideMode" variable.</li>
+            <li>debugRect(self, renderTarget) This method draws rectangles around 
+    		the Entity's image Rect and collision boundaries.</li>
+            <li>handleEvent(self, event) Handles the Events that Pygame posts to 
+    		the event queue. Specifically, this method handles keyboard, mouse, 
+    		joystick, and quitting events</li>
+            <li>render(self, renderTarget) This method renders the Entity's "img" 
+    		variable to a render target according to the render mode denoted in 
+    		the "renderMode" variable.</li>
+            <li>update(self) This method updates the Entity's position and 
+    		collision boundaries.</li>
+            <li>"img": Pygame Surface argument (or None) that holds the img data.</li>
+            <li>tick(dt) -> None: This method gets called at the start of every frame and calls the Entity's "onTick" callback function. This is useful
+			for code that needs to be run at given time intervals and before
+			inputs are handled and the Entity updates.</li>
+            <li>"dt" : Integer argument that denotes the time in milliseconds since the last tick.</li>
         </ul>
+
         <p class="content-description">Data descriptions defined as:</p>
         <p class="content-description">__dict__ (dictionary for instance variables, if defined)</p>
         <p class="content-description">__weakref__ (list of weak references to the object, if defined)</p>
-        <p class="content-description">Function References: (Look for onKeyPress or "self.onKeyPress = none for function reference example.")</p>
-        <p class="content-description">Data : (Look for variables inside Entity class, all self.variables inside constructor. Examples include "visible", "solid", and "active".)</p>
+        <p class="content-description">img: Pygame Surface member variable that holds the image data that will get rendered to a render target inside the Entity's render function.</p>
+        <p class="content-description">renderMode: Integer member variable that controls how the Entity will be rendered onto a render target.</p>
+        <p class="content-description">collideRadius: Float member variable that holds the radius of the Entity's collision boundaries.</p>
+        
+        <p class="content-description">//Position and Size</p>
+        <p class="content-description">x: Float member variable that denotes the x position of the Entity.</p>
+        <p class="content-description">y: Float member variable that denotes the y position of the Entity.</p>
+        <p class="content-description">w: Float member variable that denotes the width of the Entity.</p>
+        <p class="content-description">h: Float member variable that denotes the height of the Entity.</p>
+
+        <p class="content-description">//Movement</p>
+        <p class="content-description">dx: Float member variable that denotes the x velocity of the Entity.</p>
+        <p class="content-description">dy: Float member variable that denotes the y velocity of the Entity.</p>
+        <p class="content-description">ddx: Float member variable that denotes the x acceleration of the Entity.</p>
+        <p class="content-description">ddy: Float member variable that denotes the y acceleration of the Entity.</p>
+        
+        <p class="content-description">//Image Data</p>
+        <p class="content-description">img: Pygame Surface member variable that holds the image data that will get rendered to a render target inside the Entity's render function.</p>
+        <p class="content-description">renderMode: Integer member variable that controls how the Entity will be rendered onto a render target.</p>
+        <p class="content-description">clipRect: Pygame Rect member variable that holds the size and location of the Entity's image clipping area. This is the portion of the img data that will get rendered.</p>
+        
+        <p class="content-description">//Collision Boundaries</p>
+        <p class="content-description">hitRect: Pygame Rect member variable that holds the size and location of the Entity's collision boundaries.</p>
+        <p class="content-description">hitOffsX: Float member variable that determines the hitRect x offset relative to the Entity's position. This determines the top left corner of hitRect and gets updated each frame.</p>
+        <p class="content-description">hitOffsY: Float member variable that determines the hitRect y offset relative to the Entity's position. This determines the top left corner of hitRect and gets updated each frame.</p>
+        <p class="content-description">hitR: Float member variable that holds the radius of the Entity's collision boundaries.</p>
+        <p class="content-description">collideMode: Booles member variable that controls how the Entity will collide with other Entities.</p>
+
+        <p class="content-description">//Status</p>
+        <p class="content-description">getsTick: Boolean member variable that indicates whether or not the Entity will try to call its onTick Callback Function each frame.</p>
+        <p class="content-description"> getsInput: Boolean member variable that indicates whether or not the Entity will handle input events (keyboard events, mouse events, or joystick events)</p>
+        <p class="content-description">getsKeyboardInput: Boolean member variable that indicates whether or not the Entity will receive and handle keyboard inputs.</p>
+        <p class="content-description">getsMouseInput: Boolean member variable that indicates whether or not the Entity will receive and handle mouse inputs.</p>
+        <p class="content-description">getsJoystickInput: Boolean member variable that indicates whether or not the Entity will receive and handle joystick inputs.</p>
+        <p class="content-description">getsUpdate: Boolean member variable that indicates whether or not the Entity will get updated inside its "update" function.</p>
+        <p class="content-description">getsRender: Boolean member variable that indicates whether or not the Entity will get rendered inside its "render" function.</p>
+        <p class="content-description">getsCollision: Boolean member variable that indicates whether or not the Entity can collide with other Entities.</p>
+        <p class="content-description">debug: Boolean member variable that indicates whether or not to show the bounding box around the Entities' "rect" and "collideRect" Rects.</p>
+        <p class="content-description">lastTick: Int member variable that indicates the timestamp of the last tick.</p>
+
+        <p class="content-description">Callback Functions:</p>
+        <p class="content-description">onUpdate(target): Reference to a function that gets called when the Entity's "update" function is called. "target" is the Entity that gets passed in to the onUpdate function.</p>
+        <p class="content-description">onRender(target, renderTarget): Reference to a function that gets called when the Entity's "render" function is called. 
+            "target" is the Entity that gets passed in to the onRender function. "renderTarget" : Pygame Surface argument that denotes the Surface onto which the Entity will get rendered.</p>
+        <p class="content-description">onCollide(target, other): Reference to a function that gets called when the Entity's "collide" function is called. 
+            "target" is the Entity that gets passed in to the onCollide function.  
+            "other" is the Entity that gets passed in to the onCollide function.</p>
+        <p class="content-description">self.onTick(target, dt)</p>
+        <p class="content-description">-Reference to a function that gets called when the Entity "ticks". A "tick" happens on a fixed interval to sync the game to a framerate.
+            "target" is the Entity that gets passed in to the onTick function.
+            "dt" is the Float that gets passed in to the onTick function and denotes the time since the last "tick".
+        </p>
+        <p class="content-description">self.onKeyPressed(target, key)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame KEYDOWN Event is posted.
+            "target" is the Entity that gets passed in to the onKeyPressed function.
+            "key" is the Integer that gets passed in to the onKeyPressed function and denotes the Pygame Key Value of the key that was pressed this frame.
+        </p>
+        <p class="content-description">self.onKeyReleased(target, key)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame KEYUP Event is posted.
+            "target" is the Entity that gets passed in to the onKeyReleased function.
+            "key" is the Integer that gets passed in to the onKeyReleased function and denotes the Pygame Key Value of the key that was released this frame
+        </p>
+        <p class="content-description">self.onMouseButtonPressed(target, button)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame MOUSEDOWN Event is posted. 
+            "target" is the Entity that gets passed in to the onMouseButtonPressed function.
+        	"button" is the Integer that gets passed in to the onMouseButtonPressed function and denotes the Pygame Mouse Button Value of the key that was pressed this frame.
+        </p>
+        <p class="content-description">self.onMouseButtonReleased(target, button)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame MOUSEUP Event is posted.
+            "target" is the Entity that gets passed in to the onMouseButtonReleased function.
+            "button" is the Integer that gets passed in to the onMouseButtonReleased function and denotes the Pygame Mouse Button Value of the key that was released this frame.
+        </p>
+        <p class="content-description">self.onMouseMotion(target, (x, y))</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame MOUSEMOTION Event is posted. 
+            "target" is the Entity that gets passed in to the onMouseMotion function.
+            "x" is the Integer that gets passed in to the onMouseMotion function and denotes the new x position of the mouse cursor relative to the display.
+            "y" is the Integer that gets passed in to the onMouseMotion function and denotes the new y position of the mouse cursor relative to the display.
+        </p>
+        <p class="content-description">self.onMouseWheel(target, (x, y))</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame MOUSEWHEEL Event is posted. 
+            "target" is the Entity that gets passed in to the onMouseWheel function.
+            "x" is the Integer that gets passed in to the onMouseWheel function and denotes the new x displacement of the mouse wheel (usually it's 0).
+            "y" is the Integer that gets passed in to the onMouseWheel function and denotes the new y displacement of the mouse wheel.
+        </p>
+        <p class="content-description">self.onJoyButtonPressed(target, joystickID, button)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame JOYBUTTONDOWN Event is posted. 
+            "target" is the Entity that gets passed in to the onJoyButtonPressed function.
+            "joystickID" is the Integer that gets passed in to the onJoyButtonPressed function and denotes the Pygame JoyStick ID that posted the event.
+            "button" is the Integer that gets passed in to the onJoyButtonPressed function and denotes the Pygame Joy Button Value of the button that was pressed this frame.
+        </p>
+        <p class="content-description">self.onJoyButtonReleased(targt, joystickID, button)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame JOYBUTTONUP Event is posted.
+            "target" is the Entity that gets passed in to the onJoyButtonReleased function.
+            "joystickID" is the Integer that gets passed in to the onJoyButtonReleased function and denotes the Pygame JoyStick ID that posted the event.
+            "button" is the Integer that gets passed in to the onJoyButtonReleased function and denotes the Pygame Joy Button Value of the button that was released this frame.
+        </p>
+        <p class="content-description">self.onJoyAxisMotion(target, joystickID, axis, value)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame JOYAXISMOTION Event is posted.
+            "target" is the Entity that gets passed in to the onJoyAxisMotion function.
+            "joystickID" is the Integer that gets passed in to the onJoyAxisMotion function and denotes the Pygame JoyStick ID that posted the event.
+            "axis" is the Integer that gets passed in to the onJoyAxisMotion function and denotes the ID of the axis that was moved.
+            "value" is the Float that gets passed in to the onJoyAxisMotion function and denotes the value of the axis that was moved.
+        </p>
+        <p class="content-description">self.onJoyHatMotion(target, joystickID, hat, value)</p>
+        <p class="content-description">-Reference to a function that gets called when a Pygame onJoyHatMotion Event is posted.
+            "target" is the Entity that gets passed in to the onJoyHatMotion function.
+            "joystickID" is the Integer that gets passed in to the onJoyonJoyHatMotionAxisMotion function and denotes the Pygame JoyStick ID that posted the event.
+            "hat" is the Integer that gets passed in to the onJoyHatMotion function and denotes the ID of the hat that was moved.
+            "value" is the List that gets passed in to the onJoyHatMotion function and denotes the (x, y) value of the hat that was moved.
+        </p>
+
+        <h2 class="content-header">State (x, y, w, h)</h2>
+        <P class="content-description">Description: This class extends the Entity class. It adds optional function pointers to handle when the State is entered and exited. It also adds a list ofEntities that will get updated and rendered automatically by the State.</P>
+        <P class="content-description">Note: State and Game classes are derived from Entity class.</P>
+        
+        <p class="content-description">Callback Functions:</p>
+        <p class="content-description">onEnter(target): Reference to a function that gets called when the State gets entered.
+            "target" is the State that gets passed in to the onEnter function.
+        </p>
+        <p class="content-description">onExit(target): Reference to a function that gets called when the State gets exited. 
+            "target" is the State that gets passed in to the onExit function.
+        </p>
+
+        <p class="content-description">Methods include:</p>
+        <ul class="table-info">
+            <li>__init__(self, x, y, w, h) Constructor method; Creates a new State Object and sets all the initial data values. The parent Entity constructor is also called with these same arguments.
+            "x" : Float or Integer argument that denotes the State's xposition.
+            "y" : Float or Integer argument that denotes the State's y position.
+            "w" : Integer argrument that denotes the width of the State.
+            "h" : Integer argument that denotes the height of the State.
+            </li>
+            <li>render(self, renderTarget) This method calls the parent Entity update method and it calls the update method for every Entity in the State's "entities" variable.
+                "renderTarget": Pygame Surface argument that denotes the Surface onto which the State will get rendered.
+    		</li>
+            <li>update(self) This method calls the parent Entity update method
+    		and it calls the update method for every Entity in the State's 
+    		"entities" variable.
+            </li>
+            <li>enter() This method sets the State's "active", "visible","solid", and "getInput" variables to True. If the State has a function in its "onEnter" variable, that function is called.</li>
+            <li>exit() This method sets the State's "active", "visible","solid", and "getInput" variables to False. If the State has a function in its "onExit" variable, that function is called.</li>
+            <li>tick(dt) -> None: This method calls the parent Entity tick method and it calls the tick method for every Entity in the State's "entities" variable. "dt" : Integer argument that denotes the time in milliseconds since the last tick.</li>
+            <li>handleInput(event) -> None :  This method calls the parent Entity handleInput method and it calls the handleInput method for every Entity in the State's "entities" variable. "event" : Pygame Event argument that gets passed to the handleInput method by a Game object.</li>
+            <li>checkCollisions() -> None : This method calls the "collide" method for every pair of Entities in the State's "entities" variable.</li>
+            <li>render(renderTarget) -> None : This method calls the parent Entity update method and it calls the update method for every Entity in the State's "entities" variable.</li>
+            <li>enter() -> None : This method sets the State's status variables ("getsTick", 
+    		"getsInput", "getsKeyboardInput", "getsMouseInput", "getsJoystickInput", 
+    		"getsUpdate", "getsRender", "getsCollision") to True. If the State has a 
+    		function in its "onEnter" variable, that function is called.</li>
+            <li> exit() -> None : This method sets the State's status variables ("getsTick", 
+    		"getsInput", "getsKeyboardInput", "getsMouseInput", "getsJoystickInput", 
+    		"getsUpdate", "getsRender", "getsCollision") to False. If the State has a 
+    		function in its "onExit" variable, that function is called.</li>
+        </ul>
+
+        <p class="content-description">Data:</p>
+        <p class="content-description">entities: List member variable that holds a collection of Entities that will get automatically updated and rendered by this State object.</p>
+        <p class="content-description">exitCode: Int member variable that is intended to signal to a Game object that this State should exit and denote an ID for a new State that the Game should enter.</p>
 
         <h2 class="content-header">Game (title, dispW, dispH, resW, resH, flags)</h2>
-        <p class="content-description">Method Resolution Order:</p>
-        <ul class="table-info">
-            <li>Game</li>
-            <li>Entity</li>
-            <li>builtins.object</li>
-        </ul>
+        <p class="content-description">Description: This class extends the Entity class. It adds optional function pointers 
+		to handle when the Game is started and quit. It also adds a list of
+		States that will get updated and rendered automatically by the Game. The 
+		Game will initialize the Pygame library, set up a display, hold keyboard 
+		and mouse data, and manage which states need to be entered and exited.
+        </p>
+
         <p class="content-description">Methods include:</p>
         <ul class="table-info">
             <li>__del__(self)</li>
@@ -57,40 +262,78 @@
             <li>tick(self)</li>
             <li>update(self)</li>
         </ul>
-        <p class="content-description">Methods inherited from Entity:</p>
-        <ul class="table-info">
-            <li>collide(self, other)</li>
-            <li>debugRect(self, renderTarget)</li>
-            <li>handleEvent(self, event)</li>
-        </ul>
-        <p class="content-description"> Data descriptors inherited from Entity:</p>
-        <p class="content-description">__dict__ (dictionary for instance variables, if defined)</p>
-        <p class="content-description">__weakref__ (list of weak references to the object, if defined)</p>
 
-        <h2 class="content-header">State (x, y, w, h)</h2>
-        <P class="content-description">Note: Game and State classes are derived from Entity class.</P>
-        <p class="content-description">Method resolution order:</p>
-        <ul class="table-info">
-            <li>State</li>
-            <li>Entity</li>
-            <li>builtins.object</li>
-        </ul>
-        <p class="content-description">Methods include:</p>
-        <ul class="table-info">
-            <li>__init__(self, x, y, w, h) (Initialize self)</li>
-            <li> class="content-description">render(self, renderTarget)</li>
-            <li>class="content-description">update(self)</li>
-        </ul>
-        <p class="content-description">Methods inherited from Entity:</p>
-        <ul class="table-info">
-            <li>ccollide(self, other)</li>
-            <li>debugRect(self, renderTarget)</li>
-            <li>handleEvent(self, event)</li>
-        </ul>
-        <p class="content-description"> Data descriptors inherited from Entity:</p>
-        <p class="content-description">__dict__ (dictionary for instance variables, if defined)</p>
-        <p class="content-description">__weakref__ (list of weak references to the object, if defined)</p>
+        <p class="content-description">* __init__(x, y, w, h) -> None : Constructor method; Creates a new 
+			Game Object and sets all the initial data values. The parent
+			Entity constructor is also called with these same arguments.
+            - "x" : Float or Integer argument that denotes the State's x position.
+            - "y" : Float or Integer argument that denotes the State's y position.
+			- "w" : Integer argrument that denotes the width of the State.
+            - "h" : Integer argument that denotes the height of the State.	
+        </p>
+        <p class="content-description">* tick(dt) -> None :  This method calls the parent Entity tick method
+    		and it calls the tick method for every State in the Game's "states" variable.
+            - "dt" : Integer argument that denotes the time in milliseconds since the last tick.
+        </p>
+        <p class="content-description">*handleInput(event) -> None :  This method calls the parent Entity handleInput method and it calls the handleInput method for every State in the Games's "states" variable.
+            - "event" : Pygame Event argument that gets passed to the handleInput method by a Game object.
+        </p>
+        <p class="content-description">*update() -> None : This method calls the parent Entity update method
+    		and it calls the update method for every State in the Game's 
+    		"states" variable.</p>
+        <p class="content-description">* render(renderTarget) -> None : This method calls the parent Entity 
+    		render method and it calls the update method for every State in the 
+    		Games's "states" variable.
+    		- "renderTarget": Pygame Surface argument that denotes the Surface onto which the Game will get rendered.</p>
+        <p class="content-description">*run() -> None : TBD</p>
+        <p class="content-description">*pushState(state) -> None : This method pushes a State object onto the Game's
+    		"states" list and calls the "enter" function of that state.
+    		- "state" : State argument that references the state to be added.</p>
+        <p class="content-description">*popState(index) -> None : This method pops a State object off of the Game's "states" list and calls the "exit" function of that state.    		    		
+         - "state" : Interger argument that denotes the index of the state to be removed.
+
+        <p class="content-description">Data:</p>
+        <p class="content-description">self.entities = []</p>
+        <p class="content-description">self.exitCode = 0</p>
+        <p class="content-description">self.onEnter = None</p>
+        <p class="content-description">self.onExit = None</p>
+        <p class="content-description">self.onJoyDeviceAdded = None</p>
+        <p class="content-description">self.onJoyDeviceRemoved = None</p>
+
+        <p class="content-description">*frameTimer: FLoat member variable that denotes the number of milliseconds between each frame.</p>
+        <p class="content-description">*frameDt: Float member variable that denotes the running total milliseonds since the last frame. When this number equals or passes the "frameTimer" value, it is reset to 0 and starts counting again.</p>
+        <p class="content-description">*states: List member variable that holds all of the states that the Game can access.</p>
+        <p class="content-description">*running: Boolean member variable that denotes whether or not the Game is running.</p>
+
+        <p class="content-description">Callback Functions:</p>
+        <p class="content-description">*onKeysDown(target, keys) : Reference to a function that gets called 
+        	every frame. The KEYSDOWN variable is passed in automatically.
+        	- "target" is the Game that gets passed in to the onKeysDown function.
+        	- "keys" is the List that gets passed in to the onKeysDown function and denotes the Pygame Key Values of the keys that are currently held down.</p>
+        <p class="content-description">*onMouseButtonsDown(target, buttons) : Reference to a function that 
+        	gets called every frame. The MOUSEDOWN variable is passed in 
+        	automatically.
+        	- "target" is the Game that gets passed in to the 
+        	onMouseButtonsDown function.
+        	- "buttons" is the List that gets passed in to the 
+        	onMouseButtonsDown function and denotes the Pygame Button Values of the 
+        	mouse buttons that are currently held down.</p>
+        <p class="content-description">*onJoyDeviceAdded(target) : Reference to a function that gets called when a Pygame Joystick device is plugged into the machine.
+        	- "target" is the Game that gets passed in to the onJoyDeviceAdded function.</p>
+        <p class="content-description">*onJoyDeviceRemoved(target) : Reference to a function that gets called when
+        	a Pygame Joystick device is unplugged from the machine.
+        	- "target" is the Game that gets passed in to the onJoyDeviceRemoved function.</p>
+        <p class="content-description"> *onJoyButtonsDown(target, joystickID, buttons) : Reference to a function that 
+        	gets called every frame. The JOYDOWN variable is passed in automatically.
+        	- "target" is the Game that gets passed in to the onJoyButtonsDown function.
+        	- "joystickID" : Integer argument that denotes the ID of the Joystick
+        	- "buttons" is the List that gets passed in to the onJoyButtonDown function and denotes the joystick Button Values of the 
+        	joystick buttons that are currently held down.</p>
+        <p class="content-description">*onStart(target) : Reference to a function that gets called once when the Game's "run" method gets called.
+        	- "target" is the Game that gets passed in to the onKeysDown function.</p>
+        <p class="content-description">*onQuit(target) : Reference to a function that gets called once when the Game's "run" method exits (AKA when the "running" variable gets set to False).
+        	- "target" is the Game that gets passed in to the onKeysDown function.</p>
+
     </div>
-
 </body>
 </html>
