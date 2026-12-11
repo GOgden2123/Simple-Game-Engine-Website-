@@ -13,7 +13,7 @@
 
 .content-block {
   background-color: #ffffff;
-  height: 1200px;
+  height: 5000px;
   width: 1200px;
   float: right;
 }
@@ -77,4 +77,28 @@
   height: 25%;
   width: 255px;
   background-color: #888787;
+}
+
+/* Contents.html Start */ 
+.table-info {
+  margin: 80px;
+  margin-top: -65px;
+}
+
+.tutorial-image {
+  width: 500px;
+  display:block;
+  margin: auto;
+  margin-bottom: 120px;
+}
+
+.code-example {
+  display: block; 
+  margin: auto 50px 50px;
+}
+
+.directional-button {
+  padding: 10px;
+  display: block;
+  margin: 10px auto;
 }
