@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lesson 2</title>
+    <link rel="stylesheet" href="styles.css">
+<div class="title-header">
+<h1 class="game-engine-title"> Simple Game Engine </h1>
+</div>
+</head>
+<body style="background-color: black;">
+     <div class="sidenav">
+        <nav>
+            <div class="link-div"><a href="index.html">Introduction</a></div>
+            <a href="contents.html">Table of Contents</a>
+            <div class="link-div"><a href="lesson1.html">Lesson 1</a></div>
+            <a href="lesson2.html">Lesson 2</a>
+            <div class="link-div"><a href="#">Lesson 3</a></div>
+        </nav>
+     </div>
+     <div class="content-block">
+        <h2 class="content-header">Lesson 2: Have Some Class!</h2>
+        <p class="content-description">Simple Game Engine is very flexible, and I conjecture that you could make an entire game without defining any new classes. 
+            But why would you do that? Classes are very helpful for encapsulating data for each object and makes organizing and reusing code easier. 
+            So, in our example, let’s create classes for the Slide Puzzle Game itself, and the States inside the Game. 
+            In that regard, let’s create a “SlidePuzzleGame” class that extends the SimpleGE “Game” object. 
+            Let’s also create “IntroState”, “MenuState”, and “PlayState” States that extend the SimpleGE “State” object.
+        </p>        
+        <!--<img src="assets/lesson-2-code.png" class="tutorial-image" alt="lesson-2-code">-->
+        <pre>
+            <code class="code-example">
+                class IntroState(State):
+                 def __init__(self):
+                 super().__init__(0,0,REND_W,REND_H)
+        
+                return
+                #end __init__
+                #end IntroState
+    
+                class MenuState(State):
+                 def __init__(self):
+                 super().__init__(0,0,REND_W,REND_H)
+        
+                return
+                #end __init__
+                #end MenuState
+    
+                class PlayState(State):    
+                 def __init__(self):
+                 super().__init__(0,0,REND_W,REND_H)
+        
+                return
+                #end __init__
+                #end PlayState
+    
+                class SlidePuzzleGame(Game):
+                 def __init__(self):
+                 super().__init__(0,0,REND_W,REND_H)
+        
+                 self.introState = IntroState()
+                 self.menuState = MenuState()$
+                 self.playState = PlayState()
+        
+                 self.states = [
+                 self.introState
+                 self.menuState
+                 self.playState
+                 ] 
+        
+                return
+                #end __init__
+             #end SlidePuzzleGame
+
+            </code>
+        </pre>
+        <p class="content-description">Let’s also go back to our main function and change the slidePuzzleGame variable to be a SlidePuzzleGame instead of just a Game.</p>
+        <!--<img src="assets/lesson-2-code-2.png" class="tutorial-image" alt="lesson-2-code-2">-->
+        <pre>
+            <code class="code-example">
+                #Create a Game object and run it
+                slidePuzzleGame = SlidePuzzleGame()
+    
+                slidePuzzleGame.run()
+            </code>
+        </pre>
+        <p class="content-description">Now that we have our basic structure set up for our game, let’s begin adding some content! 
+            Let’s start with the simplest state, the IntroState. 
+            The IntroState will display a static image for a few seconds and then the game will transition to the MenuState. 
+            Let’s start by giving the IntroState an Entity that will act as the background. 
+        </p>
+        <!--<img src="assets/lesson-2-code-3.png" class="tutorial-image" alt="lesson-2-code-3">-->
+       <pre>
+        <code class="code-example">
+            class IntroState(State):
+                def __init__(self):
+                 super().__init__(0,0,REND_W,REND_H)
+        
+                 self.bg = Entity(0,0,REND_W,REND_H,pg.image.load('gfx/intro.bmp'))
+        
+                self.entities = [
+                 self.bg    
+                ]
+                return
+            #end __init__
+            #end IntroState
+
+        </code>
+      </pre>
+        <p class="content-description">We are almost ready to see something on the screen. 
+            Let’s quickly go into the SlidePuzzleGame’s “__init__” function and make sure that the introState is the only active state.
+        </p>
+        <!--<img src="assets/lesson-2-code-4.png" class="tutorial-image" alt="lesson-2-code-4">-->
+        <pre>
+            <code class="code-example">
+                self.introState.enter()
+                self.menuState.exit()
+                self.playState.exit()
+            </code>
+        </pre>
+        <p class="content-description">Now, if we run the game, we should get this:</p>
+        <img src="assets/lesson-2-result.png" class="tutorial-image" alt="lesson-2-result">
+        <button class="directional-button"><a href="lesson1.html">Previous Lesson</a></button>
+        <button class="directional-button"><a href="">Next Lesson</a></button>
+     </div>
+</body>
+</html>
