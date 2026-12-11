@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Lesson 1</title>
+    <link rel="stylesheet" href="styles.css">
+<div class="title-header">
+<h1 class="game-engine-title">Simple Game Engine </h1>
+</div>
+</head>
+<body style="background-color: black;">
+     <div class="sidenav">
+        <nav>
+            <div class="link-div"><a href="index.html">Introduction</a></div>
+            <a href="contents.html">Table of Contents</a>
+            <div class="link-div"><a href="lesson1.html">Lesson 1</a></div>
+            <a href="lesson2.html">Lesson 2</a>
+            <div class="link-div"><a href="#">Lesson 3</a></div>
+        </nav>
+     </div>
+     <div class="content-block">
+        <h2 class="content-header">Lesson 1: Start Simple</h2>
+        <p class="content-description">In this tutorial, we will learn how to use SimpleGE to make a game. 
+            We will go over the basis of how to structure a Simple Game, explore custom Entity, State, and Game objects, 
+            and build a Slide Puzzle game from the ground up.
+        </p>
+        <p class="content-description">Let’s start with the basics. 
+            We will need to initialize SGE, create a game, and run it. Take a look at the code below:
+        </p>
+        <pre>
+            <code class="code-example">
+                rom SimpleGE import *
+
+                #Global Settings
+                REND_SCALE = 3
+                REND_W = 240
+                REND_H = 160
+
+                def main():
+                    #Initialize SGE and set up the Display
+                    dispW = REND_W * REND_SCALE
+                    dispH = REND_H * REND_SCALE
+                    dispFlags = 0
+                    title = "Slide Puzzle"
+    
+                    initSimpleGE(dispW, dispH, dispFlags, title)
+    
+                #Create a Game object and run it
+                gameX = 0
+                gameY = 0
+                slidePuzzleGame = Game(gameX, gameY, REND_W, REND_H)
+    
+                slidePuzzleGame.run()
+    
+                return
+                #end main
+
+                #Program Entry Point
+                if __name__ == '__main__':
+                main()
+                #end if
+
+            </code>
+        </pre>
+        <!--<img src="assets/lesson-1-code.png" class="tutorial-image" alt="lesson-1-code">-->
+        <p class="content-description">If we run this code now, we should get a window with nothing in it. 
+            So, what does this code do? It starts by importing everything from SimpleGE. 
+            Then, we define some global settings (how big we want the display to be). 
+            Our main function does 3 things: initialize SGE and set up the display, create a Game object, and calls the Game’s “run” function. 
+            The “run” function is the main loop of the game and will run over and over until the Game’s “running” variable is False.
+        </p>
+        <p class="content-description">If you want to see that something is happening, you can add this line of code to show the hit box and size of our game. Just make sure it is added before the “run” function is called.</p>
+        <!--<img src="assets/lesson-1-code-2.png" class="tutorial-image" alt="lesson-1-code-2"-->
+        <pre>
+            <code class="code-example">
+                slidePuzzleGame.debug = True
+            </code>
+        </pre>
+        <p class="content-description">Our game is not very exciting yet, 
+            but here is how it should look if you’ve done everything correctly up to this point.
+        </p>
+        <img src="assets/lesson-1-result.png" class="tutorial-image" alt="lesson-1-code-result">
+        <button class="directional-button"><a href="lesson2.html">Next Lesson</a></button>
+     </div>
+</body>
+</html>
